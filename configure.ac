@@ -66,7 +66,7 @@ AC_CHECK_TYPES([
 # Checks for library functions.
 AC_CHECK_FUNCS([pututline updwtmpx utmpxname])
 
-# Obtain compiler/linker options for depedencies
+# Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(SESSREG, [xproto >= 7.0.25])
 
 AC_CONFIG_FILES([
