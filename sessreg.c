@@ -277,10 +277,19 @@ main (int argc, char **argv)
 			dflag++;
 			break;
 		case 'V':
-			printf("%s\n", PACKAGE_STRING);
+			puts(PACKAGE_STRING);
 			exit (0);
+                case '-':
+			if (strcmp(*argv, "-help") == 0) {
+				usage (0);
+			}
+			if (strcmp(*argv, "-version") == 0) {
+				puts (PACKAGE_STRING);
+				exit (0);
+			}
+			/* fallthrough */
 		default:
-			fprintf (stderr, "%s: unrecognized option '%s'\n",
+			fprintf (stderr, "%s: unrecognized option '-%s'\n",
 				 program_name, argv[0]);
 			usage (1);
 		}

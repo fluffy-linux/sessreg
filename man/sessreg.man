@@ -150,7 +150,7 @@ the number of terminal sessions on a host.
 This option is accepted for compatibility, but does nothing in
 this version of \fIsessreg\fP.
 .\" __END_UTMPX_ONLY__
-.IP "\fB-V\fP"
+.IP "\fB-V\fP, \fB--version\fP"
 This option causes the command to print its version and exit.
 .IP "\fB-a\fP"
 This session should be added to __utmp_manpage__/__wtmp_manpage__.
