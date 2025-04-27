@@ -22,7 +22,7 @@
 .\" other dealings in this Software without prior written authorization
 .\" from The Open Group.
 .\"
-.TH SESSREG __appmansuffix__ __xorgversion__
+.TH SESSREG __appmansuffix__ 2025-03-22 __xorgversion__
 .SH NAME
 sessreg \- manage __utmp_manpage__/__wtmp_manpage__ entries for non-init clients
 .SH SYNOPSIS
@@ -42,7 +42,6 @@ sessreg \- manage __utmp_manpage__/__wtmp_manpage__ entries for non-init clients
 \fIuser-name\fP
 .fi
 .SH DESCRIPTION
-.PP
 \fBSessreg\fP is a simple program for managing __utmp_manpage__/__wtmp_manpage__
 and lastlog entries for xdm sessions.
 .\" __BEGIN_UTMP_ONLY__
@@ -85,16 +84,15 @@ operating systems, the \fB-s\fP, \fB-t\fP, and \fB-x\fP flags are accepted,
 but ignored.
 .\" __END_UTMPX_ONLY__
 .SH USAGE
-.PP
 In Xstartup, place a call like:
+.sp
 .nf
-
        sessreg -a -l $DISPLAY -x /etc/X11/xdm/Xservers $USER
-
 .fi
+.sp
 and in Xreset:
+.sp
 .nf
-
        sessreg -d -l $DISPLAY -x /etc/X11/xdm/Xservers $USER
 .fi
 .SH OPTIONS
