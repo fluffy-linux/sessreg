@@ -25,7 +25,7 @@
 project(
   'sessreg',
   'c',
-  version: '1.1.3',
+  version: '1.1.4',
   license: 'MIT AND MIT-open-group',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
