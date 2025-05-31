@@ -584,7 +584,8 @@ set_utmpx (struct utmpx *u, const char *line, const char *user,
 			struct utmpx *tmpu;
 
 			while ( (tmpu = getutxent()) != NULL ) {
-				if ( (strcmp(tmpu->ut_host, line) == 0 ) &&
+				if ( (strncmp(tmpu->ut_host, line,
+					      sizeof(tmpu->ut_host)) == 0 ) &&
 					tmpu->ut_type != DEAD_PROCESS ) {
 					strncpy(u->ut_id, tmpu->ut_id,
 						sizeof(u->ut_id));
