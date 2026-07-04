@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Copyright (c) 2025, Oracle and/or its affiliates.
+# Copyright (c) 2025, 2026, Oracle and/or its affiliates.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a
 # copy of this software and associated documentation files (the "Software"),
@@ -96,9 +96,24 @@ conf.set(
 )
 
 # Checks for library functions.
-conf.set('HAVE_PUTUTLINE', cc.has_function('pututline') ? '1' : false)
-conf.set('HAVE_UPDWTMPX', cc.has_function('updwtmpx') ? '1' : false)
-conf.set('HAVE_UTMPXNAME', cc.has_function('utmpxname') ? '1' : false)
+func_prefix = [
+  '#define ' + system_extensions + ' 1',
+  '#include <sys/types.h>',
+  cc.has_header('utmp.h') ? '#include <utmp.h>' : '',
+  cc.has_header('utmpx.h') ? '#include <utmpx.h>' : '',
+]
+conf.set(
+  'HAVE_PUTUTLINE',
+  cc.has_function('pututline', prefix: func_prefix) ? '1' : false
+)
+conf.set(
+  'HAVE_UPDWTMPX',
+  cc.has_function('updwtmpx', prefix: func_prefix) ? '1' : false
+)
+conf.set(
+  'HAVE_UTMPXNAME',
+  cc.has_function('utmpxname', prefix: func_prefix) ? '1' : false
+)
 
 # Obtain compiler/linker options for dependencies
 dep_xproto = dependency('xproto', required: true, version: '>= 7.0.25')
